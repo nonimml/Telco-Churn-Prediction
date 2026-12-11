@@ -1008,4 +1008,49 @@ for name, model in models.items():
 
 ## Evaluation
 
+
+```python
+from sklearn.metrics import precision_score, recall_score, f1_score
+
+models = {
+    "KNN baseline": knn_model,
+    "KNN tuned": tuned_knn,
+    "Logistic regression baseline": logistic_model,
+    "Logistic regression tuned": tuned_logistic,
+    "Random forest baseline": forest_model,
+    "Random forest tuned": tuned_forest
+}
+
+for name, model in models.items():
+    predictions = model.predict(X_test)
+
+    precision = precision_score(y_test, predictions, pos_label="Yes")
+    recall = recall_score(y_test, predictions, pos_label="Yes")
+    f1 = f1_score(y_test, predictions, pos_label="Yes")
+
+    print(f"{name}: precision={precision:.3f}, recall={recall:.3f}, F1={f1:.3f}")
+```
+
+    KNN baseline: precision=0.544, recall=0.559, F1=0.551
+    KNN tuned: precision=0.589, recall=0.594, F1=0.591
+    Logistic regression baseline: precision=0.657, recall=0.559, F1=0.604
+    Logistic regression tuned: precision=0.651, recall=0.559, F1=0.601
+    Random forest baseline: precision=0.614, recall=0.484, F1=0.541
+    Random forest tuned: precision=0.644, recall=0.508, F1=0.568
+
+
+Baseline logistic regression achieved the highest test F1 score (0.604). Tuning improved F1 for KNN (0.551 to 0.591) and random forest (0.541 to 0.568), while logistic regression dropped slightly to 0.601. Tuned KNN had the highest recall, identifying 59.4% of customers who actually left.
+
 ## Ethics and limitations
+
+### Ethics during development
+
+I removed `customerID` from the model inputs because it identifies individual customers. I evaluated both precision and recall because prediction errors affect customers in different ways. A false positive could lead to unwanted contact, while a false negative could mean a customer misses a useful retention offer.
+
+### Limitations
+
+I tested the models on one telecom dataset, so their performance may differ for another provider. Even tuned KNN, which had the highest recall, identified only 59.4% of customers who left. I also measured performance across all customers together, so I do not yet know whether the models make more errors for some groups than others.
+
+### After deployment
+
+Once actual churn outcomes become available, I would track precision and recall over time and compare missed churn rates for senior and non-senior customers. If one group consistently misses out on retention offers, I would investigate the gap before relying on the model for those decisions. I would also give customers a way to opt out of retention messages.
