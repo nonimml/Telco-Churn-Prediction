@@ -5,7 +5,6 @@ This CM2604 Machine Learning coursework project uses customer contract, billing 
 ## Run the notebook
 
 1. Open the repository folder in VS Code or Jupyter. The notebook reads the dataset from [data/Telco-Customer-Churn.csv](data/Telco-Customer-Churn.csv).
-2. In your Python environment, install the dependencies with `python -m pip install pandas matplotlib "scikit-learn>=1.10" ipykernel`. The logistic regression tuning cell uses the `alpha` parameter.
 3. Open [Telco_Customer_Churn.ipynb](Telco_Customer_Churn.ipynb), select the same Python environment as the kernel, and choose **Run All**. The [images folder](images/) contains exported charts.
 
 ## What the data shows
